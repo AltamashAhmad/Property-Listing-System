@@ -8,7 +8,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: MONGODB_URI
-        value: mongodb://mongo:FAoaZTesCRotGIjSDQOiHCtNSsQumkvO@metro.proxy.rlwy.net:19845
+        sync: false  # set the value in the Render dashboard
       - key: REDIS_URL
         fromService:
           type: redis
