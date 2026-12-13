@@ -15,8 +15,8 @@ dotenv.config();
 // Debug: Log environment variables
 console.log('Environment:', {
   NODE_ENV: process.env.NODE_ENV,
-  MONGODB_URI: process.env.MONGODB_URI || 'Not set',
-  REDIS_URL: process.env.REDIS_URL || 'Not set',
+  MONGODB_URI: process.env.MONGODB_URI ? 'set' : 'Not set',
+  REDIS_URL: process.env.REDIS_URL ? 'set' : 'Not set',
   PORT: process.env.PORT || '3000'
 });
 

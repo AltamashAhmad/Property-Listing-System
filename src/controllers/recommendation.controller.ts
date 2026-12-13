@@ -19,8 +19,10 @@ export const searchUsers = async (req: AuthenticatedRequest, res: Response) => {
 
     // Find users whose email matches the search term (case-insensitive)
     // Exclude the current user from results
+    // Escape regex characters so the search text is matched literally (no regex injection / ReDoS)
+    const pattern = String(email).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const users = await User.find({
-      email: { $regex: email as string, $options: 'i' },
+      email: { $regex: pattern, $options: 'i' },
       _id: { $ne: currentUserId }
     })
     .select('email name')

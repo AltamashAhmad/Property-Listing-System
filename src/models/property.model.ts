@@ -1,4 +1,4 @@
-import { Schema, model, Document } from 'mongoose';
+import { Schema, model, Document, Types } from 'mongoose';
 
 export interface IProperty extends Document {
   id: string;
@@ -19,7 +19,7 @@ export interface IProperty extends Document {
   rating: number;
   isVerified: boolean;
   listingType: 'rent' | 'sale';
-  createdBy?: string; // This will be used later for user authentication
+  createdBy?: Types.ObjectId; // the user who created the listing; only they can update or delete it
 }
 
 const PropertySchema = new Schema<IProperty>(

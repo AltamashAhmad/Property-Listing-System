@@ -99,16 +99,19 @@ npm run dev
 - **POST** `/api/properties`
 - Protected Route
 - Requires Authentication
+- `createdBy` is set to the logged-in user (a `createdBy` sent in the body is ignored)
 
 #### Update Property
 - **PUT** `/api/properties/:id`
 - Protected Route
 - Requires Authentication
+- Only the user who created the property (403 for anyone else)
 
 #### Delete Property
 - **DELETE** `/api/properties/:id`
 - Protected Route
 - Requires Authentication
+- Only the user who created the property (403 for anyone else)
 
 ### Favorites Endpoints
 

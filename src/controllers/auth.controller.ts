@@ -15,7 +15,7 @@ const generateToken = (id: string): string => {
 // @access  Public
 export const register = async (req: Request, res: Response) => {
   try {
-    console.log('Registration request received:', req.body);
+    console.log('Registration request received');
     const { email, password, name } = req.body;
 
     // Check if user exists
@@ -65,8 +65,16 @@ export const register = async (req: Request, res: Response) => {
 // @access  Public
 export const login = async (req: Request, res: Response) => {
   try {
-    console.log('Login request received:', req.body);
+    console.log('Login request received');
     const { email, password } = req.body;
+
+    // Only plain strings: an object such as {"$ne": null} would turn into a MongoDB query operator
+    if (typeof email !== 'string' || typeof password !== 'string') {
+      return res.status(400).json({
+        success: false,
+        message: 'Email and password are required'
+      });
+    }
 
     // Check for user
     const user: HydratedDocument<IUser> | null = await User.findOne({ email }).exec();
