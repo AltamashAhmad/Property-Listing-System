@@ -1,7 +1,7 @@
-import { Schema, model } from 'mongoose';
+import { Schema, model, Types } from 'mongoose';
 
 interface IFavorite {
-  user: Schema.Types.ObjectId;
+  user: Types.ObjectId;
   property: string;  // Property ID
   createdAt: Date;
 }

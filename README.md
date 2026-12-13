@@ -29,7 +29,7 @@ A robust RESTful API for a property listing system built with Node.js, TypeScrip
 
 ## Prerequisites
 
-- Node.js (v14 or higher)
+- Node.js (v20.19 or higher, required by Mongoose 9)
 - MongoDB
 - Redis
 - npm or yarn
