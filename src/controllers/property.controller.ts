@@ -2,10 +2,15 @@ import { Request, Response } from 'express';
 import Property from '../models/property.model';
 import { invalidatePropertyCache } from '../middleware/cache.middleware';
 
+// Imported (CSV) listings have no createdBy, so nobody owns them and nobody can change them
+const isOwner = (createdBy: unknown, userId: unknown): boolean =>
+  createdBy != null && String(createdBy) === String(userId);
+
 // Create a new property
 export const createProperty = async (req: Request, res: Response) => {
   try {
-    const property = await Property.create(req.body);
+    // createdBy always comes from the logged-in user, never from the request body
+    const property = await Property.create({ ...req.body, createdBy: req.user!._id });
     // Invalidate cache after creating new property
     await invalidatePropertyCache(property.id);
     res.status(201).json({ success: true, data: property });
@@ -70,10 +75,19 @@ export const getPropertyById = async (req: Request, res: Response) => {
 // Update a property
 export const updateProperty = async (req: Request, res: Response) => {
   try {
+    const existing = await Property.findOne({ id: req.params.id });
+    if (!existing) {
+      return res.status(404).json({ success: false, message: 'Property not found' });
+    }
+    if (!isOwner(existing.createdBy, req.user!._id)) {
+      return res.status(403).json({ success: false, message: 'Only the user who created this property can update it' });
+    }
+    // The owner and the listing id cannot be changed through an update
+    const { createdBy, id, _id, ...updates } = req.body;
     const property = await Property.findOneAndUpdate(
-      { id: req.params.id },
-      req.body,
-      { new: true }
+      { id: req.params.id, createdBy: req.user!._id },
+      updates,
+      { new: true, runValidators: true }
     );
     if (!property) {
       return res.status(404).json({ success: false, message: 'Property not found' });
@@ -89,7 +103,14 @@ export const updateProperty = async (req: Request, res: Response) => {
 // Delete a property
 export const deleteProperty = async (req: Request, res: Response) => {
   try {
-    const property = await Property.findOneAndDelete({ id: req.params.id });
+    const existing = await Property.findOne({ id: req.params.id });
+    if (!existing) {
+      return res.status(404).json({ success: false, message: 'Property not found' });
+    }
+    if (!isOwner(existing.createdBy, req.user!._id)) {
+      return res.status(403).json({ success: false, message: 'Only the user who created this property can delete it' });
+    }
+    const property = await Property.findOneAndDelete({ id: req.params.id, createdBy: req.user!._id });
     if (!property) {
       return res.status(404).json({ success: false, message: 'Property not found' });
     }

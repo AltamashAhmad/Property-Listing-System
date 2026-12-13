@@ -8,9 +8,7 @@ const router = Router();
 router.use((req: Request, res: Response, next: NextFunction) => {
   console.log('Auth Route:', {
     method: req.method,
-    path: req.path,
-    body: req.body,
-    headers: req.headers
+    path: req.path
   });
   next();
 });

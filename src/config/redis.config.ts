@@ -15,7 +15,7 @@ export const CACHE_KEYS = {
 };
 
 // Debug: Log Redis URL
-console.log('Redis URL:', process.env.REDIS_URL || 'Not set');
+console.log('Redis URL:', process.env.REDIS_URL ? 'set' : 'Not set');
 
 // Create Redis client
 const redisClient = new Redis(process.env.REDIS_URL || 'redis://localhost:6379', {

@@ -139,6 +139,12 @@ Response 200:
     // Updated property object
   }
 }
+
+Response 403 (you did not create this property):
+{
+  "success": false,
+  "message": "Only the user who created this property can update it"
+}
 ```
 
 ### Delete Property
@@ -149,7 +155,13 @@ Authorization: Bearer <token>
 Response 200:
 {
   "success": true,
-  "message": "Property deleted successfully"
+  "message": "Property deleted"
+}
+
+Response 403 (you did not create this property):
+{
+  "success": false,
+  "message": "Only the user who created this property can delete it"
 }
 ```
 
